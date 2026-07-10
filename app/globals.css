@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+@keyframes shutterFlash {
+  0%   { opacity: 0; }
+  8%   { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes filmDevelop {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: brightness(2.8) saturate(0.1) blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: brightness(1) saturate(1) blur(0px);
+  }
+}
+
+@keyframes viewfinderPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.9; }
+}
+
+@keyframes recBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.shutter-overlay {
+  position: fixed;
+  inset: 0;
+  background: white;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+}
+
+.shutter-overlay.flash {
+  animation: shutterFlash 0.45s ease-out forwards;
+}
+
+.film-item {
+  opacity: 0;
+}
+
+.film-item.developed {
+  animation: filmDevelop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--film-delay, 0s);
+}
+
+.vf-bracket {
+  animation: viewfinderPulse 3s ease-in-out infinite;
+}
+
+.rec-dot {
+  animation: recBlink 1.4s step-end infinite;
+}
